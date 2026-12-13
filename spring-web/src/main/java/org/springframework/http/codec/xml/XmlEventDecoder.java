@@ -207,6 +207,11 @@ public class XmlEventDecoder extends AbstractDecoder<XMLEvent> {
 						}
 					}
 				}
+				if (events.isEmpty() && this.byteTracker != null && this.byteTracker.isMaxInMemorySizeExceeded()) {
+					// no XML events for the received bytes: Aalto buffers them internally
+					throw new DataBufferLimitException(
+							"Exceeded limit on max bytes per XML node: " + this.byteTracker.getMaxInMemorySize());
+				}
 				return events;
 			}
 			catch (XMLStreamException ex) {
